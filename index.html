@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python -Activities</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <style>
+        .output-image {
+            display: none;
+            margin-top: 20px;
+            width: 70%;
+            border: 2px solid #ccc;
+        }
+
+        #toggleBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+    </style>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <div style="display: flex;font-size: 1.8rem;text-align: center;">
+     
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/news_headlines_data.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://colab.research.google.com/drive/1DpH_-WdxgFIM_4vYRskqW38ZKgBsm9Yu?usp=sharing" target="_blank" class="button">👉🏽 Open template</a>
+    </p>
+        </div>
+    </div>
+
+    
+   
+    <main style="width: 90%;">
+        <section id="activity1">
+            <h2>Activity:</h2>
+
+            <p style="color: red;font-size: 1.6rem;">
+                <b>Part 1: Loading and Exploring the Data</b>
+            </p>
+          
+            
+            <p style="font-size: 1.4rem;">
+
+                <b style="color: blueviolet;">
+                   Task 1: Load the Dataset
+                </b> 
+                <br>
+                <b>Step 1:</b> Import files from google.colab, then use the upload() function of files to upload the dataset.
+ <div style="justify-content: center; display: flex; "> <img width="30%" src="./images/Image_31.png" alt=""></div>
+            </p>
+           
+            <p>
+                <b>Step 2:</b> Import the <b>pandas</b> library with the nickname <b>pd</b>.
+                <div style="justify-content: center; display: flex; "> <img width="25%" src="./images/Image_32.png" alt=""></div>
+            </p>
+
+            <p>
+               <b>Step 3:</b> Load the CSV file using the <b>read_csv()</b> function of the pandas library and store it in a DataFrame named <b>df</b>.
+                <div style="justify-content: center; display: flex; "> <img width="40%" src="./images/Image_33.png" alt=""></div>
+            </p>
+
+
+            <p>
+                <b>Step 4:</b>  Check the shape of the data using <b>df.shape</b>, find any missing values using <b>df.isnull().sum()</b>, and preview the first few rows using <b>df.head()</b>.
+                <div style="justify-content: center; display: flex; "> <img width="30%" src="./images/Image_34.png" alt=""></div>
+            </p>
+
+            <p>
+                <b>Step 5:</b>  Use <b>df['label'].value_counts()</b> to check how many real and fake headlines are in the dataset.
+                <div style="justify-content: center; display: flex; "> <img width="35%" src="./images/Image_35.png" alt=""></div>
+            </p>
+
+            <p style="color: red;font-size: 1.6rem;">
+                <b>Part 2: Installing NLTK</b>
+            </p>
+
+            <p>
+                <b style="color: blueviolet;">Task 2: Import and Set Up NLTK</b>
+            </p>
+            
+            <p>
+                <b>Step 1:</b> Import the <b>nltk</b> library.
+<div style="justify-content: center; display: flex; "> <img width="25%" src="./images/Image_36.png" alt=""></div>
+            </p>
+
+             <p>
+                <b>Step 2:</b> Use the <b>download()</b> function of nltk to download the following packages: <b>punkt</b>, <b>punkt_tab</b>, <b>stopwords</b>, and <b>wordnet</b>.
+<div style="justify-content: center; display: flex; "> <img width="25%" src="./images/Image_37.png" alt=""></div>
+            </p>
+
+            <p style="color: red;font-size: 1.6rem;">
+                <b>Part 3: Text Preprocessing</b>
+            </p>
+
+            <p>
+                <b style="color: blueviolet;">Task 3: Lowercase the Text</b>
+              <br>Store the following sample headline in a variable called <b>headline</b>: <i>'NASA hiding proof of ALIEN cities on the dark side of the Moon!'</i>. Use the <b>lower()</b> method to convert it to lowercase and store the result in <b>text</b>. Print <b>text</b>.
+                 <div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_38.png" alt=""></div>
+            </p>
+          
+
+            <p>
+                <b style="color: blueviolet;">Task 4:  Remove Punctuation</b>
+                <br><b>Step 1:</b>   Import the <b>re</b> module.
+<div style="justify-content: center; display: flex; "> <img width="25%" src="./images/Image_39.png" alt=""></div>
+
+            </p>
+
+            <p>
+                <b>Step 2:</b> Use the <b>sub()</b> function of the re module with the pattern <b>r'[^a-zA-Z\s]'</b> to remove all punctuation from <b>text</b>. Store the result back in <b>text</b> and print it.
+<div style="justify-content: center; display: flex; "> <img width="35%" src="./images/Image_40.png" alt=""></div>
+            </p>
+
+            
+
+            
+            
+            <p>
+                <b style="color: blueviolet;">Task 5: Tokenise the Text</b>
+                <br><b>Step 1:</b> Import <b>word_tokenize</b> from nltk.tokenize.
+                 <br><div style="justify-content: center; display: flex; "> <img width="35%" src="./images/Image_41.png" alt=""></div>
+            </p>
+            <p>
+                <b>Step 2:</b> Use the <b>word_tokenize()</b> function to split <b>text</b> into individual words. Store the result in <b>tokens</b> and print it.
+                <br><div style="justify-content: center; display: flex; "> <img width="40%" src="./images/Image_42.png" alt=""></div>
+            </p>
+
+              <p>
+                <b style="color: blueviolet;">Task 6: Remove Stopwords</b><br>
+                <br><b>Step 1:</b> Import <b>stopwords</b> from nltk.corpus. Use <b>stopwords.words('english')</b> to get the list of English stopwords and convert it to a <b>set()</b>. Store it in <b>stop_words</b> and print the first 15 stopwords.
+                 <br><div style="justify-content: center; display: flex; "> <img width="45%" src="./images/Image_43.png" alt=""></div>
+            </p>
+
+            <p>
+                <b>Step 2:</b> Use a list comprehension to keep only the words from <b>tokens</b> that are NOT in <b>stop_words</b>. Store the result in <b>tokens</b> and print it.
+                <br><div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_44.png" alt=""></div>
+            </p>
+
+           
+
+         
+
+          
+
+            <p>
+              <b style="color: blueviolet;">Task 7: Lemmatise the Words</b>
+<br><b>Step 1:</b> Import <b>WordNetLemmatizer</b> from nltk.stem and create a lemmatizer object stored in <b>lemmatizer</b>
+
+ <div style="justify-content: center; display: flex; "> <img width="35%" src="./images/Image_45.png" alt=""></div>
+
+            </p>
+
+             <p>
+                <b>Step 2:</b> Use a list comprehension to apply the <b>lemmatize()</b> method to each word in <b>tokens</b>. Use <b>pos='v'</b> to treat words as verbs. Store the result back in <b>tokens</b> and print it.
+                <br><div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_46.png" alt=""></div>
+            </p>
+
+            
+
+            
+
+
+
+            <p>
+               <b style="color: blueviolet;">Task 8: Build the Full Preprocessing Function</b>
+<br><b>Step 1:</b> Define a function called <b>preprocess()</b> that takes a <b>headline</b> as input and applies all five steps in order: lowercasing, punctuation removal, tokenisation, stopword removal, and lemmatisation. Use <b>' '.join(tokens)</b> to reassemble the tokens into a string and return it.
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_47.png" alt=""></div>
+            </p>
+            <p>
+               <b>Step 2:</b> Test your function on the following three headlines and print the original and cleaned version of each:
+<br><i>'Scientists confirm new species of deep-sea fish discovered'</i>
+<br><i>'Government SECRETLY replacing tap water with mind control chemicals!'</i>
+<br><i>'Unemployment rate falls to lowest level in two decades'</i>
+
+                <div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_48.png" alt=""></div>
+            </p>
+            <p>
+               <b>Step 3:</b>  Use the <b>apply()</b> method on <b>df['headline']</b> to apply the <b>preprocess()</b> function to every row. Store the result in a new column called <b>cleaned</b>. Display the first 5 rows of <b>df[['headline', 'cleaned']]</b>.
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_49.png" alt=""></div>
+            </p>
+
+            <p style="color: red;font-size: 1.6rem;">
+                <b>Part 4: Analysing Word Frequencies</b>
+            </p>
+
+            <p>
+               <b style="color: blueviolet;">Task 9: Find the Most Common Words in Real and Fake Headlines</b>
+<br><b>Step 1:</b>  Import Counter from the collections module.
+                <div style="justify-content: center; display: flex; "> <img width="30%" src="./images/Image_50.png" alt=""></div>
+            </p>
+            <p>
+               <b>Step 2:</b> Filter all real headlines from <b>df['cleaned']</b> using <b>df[df['label'] == 'real']</b>. Use <b>' '.join()</b> to combine them into one string, then use <b>.split()</b> to get individual words. Pass the result into <b>Counter()</b> and use <b>most_common(10)</b> to get the 10 most frequent words. Store and print the result in <b>real_common</b>.
+
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_51.png" alt=""></div>
+            </p>
+            <p>
+               <b>Step 3:</b>  Repeat the same steps for fake headlines and store and print the result in <b>fake_common</b>.
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_52.png" alt=""></div>
+            </p>
+
+            
+
+
+            
+
+          
+            
+            <br><br>
+
+        </section>
+    </main>
+
+
+
+
+    <br>
+
+    <button class="challenge-btn" onclick="window.location.href='challenges.html'">Challenges</button>
+    <br> <br>
+    <script>
+        //  const toggleBtn = document.getElementById('toggleBtn');
+        //     const outputImage = document.getElementById('outputImage');
+
+        //     toggleBtn.addEventListener('click', () => {
+        //         const isVisible = outputImage.style.display === 'block';
+        //         outputImage.style.display = isVisible ? 'none' : 'block';
+        //         toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        //     });
+
+
+        const toggleBtn = document.getElementById('toggleBtn');
+        const images = document.querySelectorAll('.output-image');
+
+        toggleBtn.addEventListener('click', () => {
+            const isVisible = images[0].style.display === 'block';
+
+            images.forEach(img => {
+                img.style.display = isVisible ? 'none' : 'block';
+            });
+
+            toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        });
+
+
+        document.getElementById('show-answer-btn1').addEventListener('click', function () {
+            var img1 = document.getElementById('answer-img1');
+
+            if (img1.style.display === 'none' || img1.style.display === '') {
+                img1.style.display = 'block';
+                // img3.style.display = 'block'; // Show answer-img3 as well
+                this.textContent = 'Hide Answer';
+            } else {
+                img1.style.display = 'none';
+                // img3.style.display = 'none'; // Hide answer-img3 as well
+                this.textContent = 'Show Answer';
+            }
+        });
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     for (let i = 1; i <= 1; i++) {
+        //         const showAnswerBtn = document.getElementById('show-answer-btn' + i);
+        //         const img = document.getElementById('answer-img' + i);
+
+        //         // Create the container div
+        //         const container = document.createElement('div');
+        //         container.classList.add('image-container');
+        //         img.parentNode.insertBefore(container, img);
+        //         container.appendChild(img);
+
+        //         // Create the full-screen icon
+        //         const icon = document.createElement('span');
+        //         icon.classList.add('fullscreen-icon');
+        //         icon.innerHTML = '⛶';
+        //         icon.style.color = 'white'; 
+        //         icon.style.display = 'none'; // Initially hide the icon
+        //         container.appendChild(icon);
+
+        //         // Event listener to show/hide image and icon
+        //         showAnswerBtn.addEventListener('click', function() {
+        //             if (img.style.display === 'none' || img.style.display === '') {
+        //                 img.style.display = 'block';
+        //                 icon.style.display = 'block'; // Show the icon when the image is displayed
+        //                 this.textContent = 'Hide Code';
+        //             } else {
+        //                 img.style.display = 'none';
+        //                 icon.style.display = 'none'; // Hide the icon when the image is hidden
+        //                 this.textContent = 'Show Code';
+        //             }
+        //         });
+
+        //         // Add full-screen functionality
+        //         icon.addEventListener('click', function () {
+        //             openFullscreen(img.src);
+        //         });
+
+        //         img.style.display = 'none'; // Initially hide the image
+        //     }
+        // });
+
+
+        // function openFullscreen(imageSrc) {
+        //     let fullScreenWindow = window.open("");
+        //     fullScreenWindow.document.write(`<img src="${imageSrc}" style="width: 100%; height: auro;">`);
+        //     fullScreenWindow.document.body.style.margin = "0";
+        //     fullScreenWindow.document.body.style.overflow = "hidden";
+        // }
+        function openFullscreen(imageSrc) {
+            let fullScreenWindow = window.open("");
+            fullScreenWindow.document.write(`
+        <img src="${imageSrc}" style="display: block; max-width: 100%; max-height: 100vh; margin: auto;">
+    `);
+            fullScreenWindow.document.body.style.margin = "0";
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+   <div style="display: flex;text-align: center;">
+ 
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/news_headlines_data.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://colab.research.google.com/drive/1EnunKSns-bCU6LoSw3MISjfXxbJLy0Iu?usp=sharing" target="_blank" class="button">👉🏽 Open template</a>
+    </p>
+        </div>
+    </div>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: Analysing Language Patterns in Fake vs Real News</h2>
+        
+
+                    <!-- <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_63.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                -->
+        
+
+                <p>
+                    In this challenge, you will analyse how language differs between fake and real news headlines by exploring word frequencies, unique vocabulary, and building a simple fake indicator score.
+                    <br>
+                   <b> Setup: Run This First</b>
+<br>Before starting this challenge activity, run all the setup cells provided above. These cells load the dataset, install NLTK, create the preprocessing pipeline, and generate the cleaned headlines column. After running the setup cells, the DataFrame <b>df</b> will already contain the <b>headline</b>, <b>label</b>, and <b>cleaned</b> columns.
+</p>
+
+<p style="color: red;">
+    <b>Part 1: Create Word Lists for Real and Fake News</b>
+</p>
+
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 1: Combine Headlines Into Word Lists</b>
+<br><b>Step 1:</b> Filter all real headlines using the condition <b>df['label'] == 'real'</b>. Select the <b>cleaned</b> column and combine all headlines into one large string using <b>' '.join()</b>. Split the combined string into individual words using <b>.split()</b> and store the result in a variable called <b>real_words</b>.
+<br><b>Step 2:</b> Repeat the same process for fake headlines and store the words in <b>fake_words</b>.
+<br><b>Step 3:</b> Print the length of both lists using <b>len()</b>. This tells us how many total words appear in real vs fake headlines.
+                 <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_53.png" alt="">
+            </div>
+            </p>
+
+            <p style="color: red;">
+                <b>Part 2: Count Word Frequencies</b>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 2: Use Counter to Count Word Occurrences</b>
+<br><b>Step 1:</b> Import <b>Counter</b> from the <b>collections</b> module.
+<br><b>Step 2:</b> Count word frequencies in both lists and store them in <b>real_counts</b> and <b>fake_counts</b>.
+<br><b>Step 3:</b> Print the 10 most common words in each class using <b>most_common(10)</b>.
+
+
+                 <div style="justify-content: center; display: flex; "> <img width="85%" src="./images/Image_54.png" alt="">
+            </div>
+            </p>
+
+            <p style="color: red;">
+                <b>Part 3: Find Words That Appear Only in Fake News</b>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 3: Identify Unique Fake Words</b>
+<br><b>Step 1:</b> Convert both word lists into sets and store them in <b>real_set</b> and <b>fake_set</b>.
+<br><b>Step 2:</b> Use set subtraction <b>(fake_set - real_set)</b> to find words that appear only in fake headlines. Store the result in <b>fake_only_words</b>.
+<br><b>Step 3:</b> Print the number of such words using <b>len(fake_only_words)</b>.
+<br><b>Step 4:</b> Convert the result to a list and display the first 20 words.
+
+
+                 <div style="justify-content: center; display: flex; "> <img width="85%" src="./images/Image_55.png" alt="">
+            </div>
+            </p>
+
+            <p style="color: red;">
+                <b>Part 4: Identify Words That Appear Only in Real News</b>
+            </p>
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 4: Find Real-Only Words</b>
+<br><b>Step 1:</b> Use set subtraction <b>(real_set - fake_set)</b> to find words that appear only in real headlines. Store the result in <b>real_only_words</b>.
+<br><b>Step 2:</b> Print the first 20 words.
+
+</p>
+
+                 <div style="justify-content: center; display: flex; "> <img width="85%" src="./images/Image_56.png" alt="">
+            </div>
+            </p>
+
+            <p style="color: red;">
+                <b>Part 5: Compare Vocabulary Size</b>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 5: Measure Vocabulary Size</b>
+<br><b>Step 1:</b> Use the <b>len()</b> function to measure <b>len(real_set)</b> and <b>len(fake_set)</b> and print both values.
+<br><b>Step 2:</b> Observe which category has more unique words and what might this indicate about the style of language used in fake vs real news?
+
+
+                 <div style="justify-content: center; display: flex; "> <img width="45%" src="./images/Image_57.png" alt="">
+            </div>
+            </p>
+
+             <p style="color: red;">
+                <b>Part 6: Analyse a New Headline</b>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 6: Analyse a Headline</b>
+<br><b>Step 1:</b> Create the following headline: <i>'Government secretly hiding alien technology'.</i>
+<br><b>Step 2:</b> Preprocess the headline using the <b>preprocess()</b> function and split the cleaned text into words.
+<br><b>Step 3:</b> Use a list comprehension to go through each word in <b>words</b> and keep only those that appear in <b>fake_only_words</b>. Store the result in <b>fake_indicator_words</b>. Repeat the same using another list comprehension to find words that appear in <b>real_only_words</b> and store the result in <b>real_indicator_words</b>.
+<br><b>Step 4:</b> Print two lists — <b>fake_indicator_words</b> and <b>real_indicator_words</b> — showing which words from the headline belong to each category.
+                 <div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_58.png" alt="">
+            </div>
+            </p>
+         
+             <p style="color: red;">
+                <b>Part 7: Build a Simple Fake Indicator Score</b>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+               <b style="color: blueviolet;">Task 7: Calculate a Fake Indicator Score</b>
+<br><b>Step 1:</b> Create a simple scoring system with the following rules — each word found in <b>fake_only_words</b> adds <b>+2 points</b> and each word found in <b>real_only_words</b> subtracts <b>1 point</b>.
+<br><b>Step 2:</b> Calculate the total score for the headline.
+<br><b>Step 3:</b> Interpret the result and print the final prediction — <b>Score > 2</b> means Likely Fake, <b>Score between 0 and 2</b> means Uncertain, and <b>Score < 0</b> means Likely Real.
+                 <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_59.png" alt="">
+            </div>
+            </p>
+          
+
+    
+
+
+
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_48.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>
